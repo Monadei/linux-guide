@@ -1,0 +1,62 @@
+/* ============================================================
+   Хлебные крошки в шапке: показывает, где ты находишься
+   ============================================================ */
+#crumbBar {
+  flex: 0 0 100%;
+  width: 100%;
+  order: 3;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.25rem 0 0;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--border, rgba(255, 255, 255, 0.12));
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted, #7a7a7a);
+  letter-spacing: 0.01em;
+  overflow: hidden;
+}
+
+#crumbBar a {
+  color: var(--accent-dim, var(--accent, #ffb000));
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+#crumbBar a:hover {
+  color: var(--accent, #ffb000);
+  border-bottom-color: currentColor;
+}
+
+#crumbBar .crumb-sep {
+  opacity: 0.45;
+  padding: 0 0.1rem;
+}
+
+#crumbBar .crumb-here {
+  color: var(--text, #ddd);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 60vw;
+}
+
+#crumbBar .crumb-home {
+  opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+  #crumbBar { font-size: 11px; }
+  #crumbBar .crumb-here { max-width: 45vw; }
+}
+
+/* подсветка активного раздела в меню */
+#mainNav a.nav-current {
+  color: var(--accent, #ffb000);
+  border-bottom: 1px dotted var(--accent, #ffb000);
+}
