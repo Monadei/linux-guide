@@ -35,10 +35,6 @@ body {
 }
 
 /* контентные блоки остаются плотными, чтобы текст не тонул */
-.site-header {
-  background: rgba(10, 10, 10, 0.88) !important;
-  backdrop-filter: blur(6px);
-}
 .card, .container .card, pre, table, .panel {
   background-color: var(--panel);
 }
