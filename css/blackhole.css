@@ -1,0 +1,52 @@
+/* ============================================================
+   ASCII BLACK HOLE — слой фона (linux-guide)
+   Канвас живёт под контентом, тело страницы прозрачное,
+   чтобы дыра была видна на всех секциях и темах.
+   ============================================================ */
+
+#ascii-hole {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  pointer-events: none;
+  display: block;
+  background: #07080c;
+}
+
+/* вуаль: гасит фон под текстом, чтобы читалось */
+#ascii-hole-veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.10) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.82) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.15) 30%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* тело прозрачное — иначе дыры не видно */
+html {
+  background: var(--bg, #0a0a0a);
+}
+body {
+  background: transparent !important;
+}
+
+/* контентные блоки остаются плотными, чтобы текст не тонул */
+.site-header {
+  background: rgba(10, 10, 10, 0.88) !important;
+  backdrop-filter: blur(6px);
+}
+.card, .container .card, pre, table, .panel {
+  background-color: var(--panel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ascii-hole { opacity: 0.85; }
+}
+
+@media (max-width: 640px) {
+  #ascii-hole { opacity: 0.9; }
+}
