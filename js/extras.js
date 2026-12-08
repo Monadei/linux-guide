@@ -97,7 +97,7 @@
 
     // Мини-терминал
     var footer = document.querySelector('.site-footer .container');
-    if (footer && !document.querySelector('.mini-term')) {
+    if (footer && !document.querySelector('.mini-term') && !document.querySelector('.term')) {
       var term = document.createElement('div');
       term.className = 'mini-term';
       term.innerHTML = '<div class="out">Linux Guide Shell v1.0 — введи help</div>' +

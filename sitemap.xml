@@ -161,7 +161,6 @@
 <url><loc>https://monadei.github.io/linux-guide/distros/stormos.html</loc><changefreq>weekly</changefreq></url>
 <url><loc>https://monadei.github.io/linux-guide/distros/tails.html</loc><changefreq>weekly</changefreq></url>
 <url><loc>https://monadei.github.io/linux-guide/distros/talos.html</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://monadei.github.io/linux-guide/distros/tensq.html</loc><changefreq>weekly</changefreq></url>
 <url><loc>https://monadei.github.io/linux-guide/distros/tinycore.html</loc><changefreq>weekly</changefreq></url>
 <url><loc>https://monadei.github.io/linux-guide/distros/trisquel.html</loc><changefreq>weekly</changefreq></url>
 <url><loc>https://monadei.github.io/linux-guide/distros/truenas-scale.html</loc><changefreq>weekly</changefreq></url>
@@ -334,6 +333,7 @@
 <url><loc>https://monadei.github.io/linux-guide/themes.html</loc><changefreq>weekly</changefreq></url>
 <url><loc>https://monadei.github.io/linux-guide/timeline.html</loc><changefreq>weekly</changefreq></url>
 <url><loc>https://monadei.github.io/linux-guide/tree.html</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://monadei.github.io/linux-guide/try-linux.html</loc><changefreq>weekly</changefreq></url>
 <url><loc>https://monadei.github.io/linux-guide/tree-interactive.html</loc><changefreq>weekly</changefreq></url>
 <url><loc>https://monadei.github.io/linux-guide/users-guide.html</loc><changefreq>weekly</changefreq></url>
 <url><loc>https://monadei.github.io/linux-guide/virtualization.html</loc><changefreq>weekly</changefreq></url>

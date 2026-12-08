@@ -589,7 +589,7 @@
 <div class="sys-icon">💻</div>
 <h3>MacBook Pro 2014</h3>
 <p class="sys-os">Debian 13 (Trixie) + GNOME</p>
-<p class="sys-desc">Заменил macOS на Debian 13 (Trixie) с GNOME. Работает быстрее, чем macOS. Wi-Fi Broadcom работает из коробки в свежих ядрах Debian.</p>
+<p class="sys-desc">Заменил macOS на Debian 13 (Trixie) с GNOME. Работает быстрее, чем macOS. Wi-Fi Broadcom BCM4360 требует проприетарный драйвер <code>broadcom-sta-dkms</code>.</p>
 </div>
 <div class="sys-card">
 <div class="sys-icon">🔐</div>
@@ -796,16 +796,16 @@
 
 <div class="rec-card" style="border-left-color: #4caf50;">
 <span class="rec-num" style="background: #4caf50;">✓</span>
-<h3>Debian 13</h3>
-<p class="rec-why"><strong>Проверено.</strong> Есть скрипт <a href="https://github.com/ksylvan/mintbook" target="_blank">mintbook</a> для MacBook Pro 2013–2015 — решает Wi-Fi Broadcom BCM4360, создаёт USB, ведёт по шагам. GNOME, всё из коробки. Wi-Fi драйвер в ISO Mint 22.</p>
+<h3>Linux Mint 22</h3>
+<p class="rec-why"><strong>Проверено.</strong> Есть скрипт <a href="https://github.com/ksylvan/mintbook" target="_blank">mintbook</a> для MacBook Pro 2013–2015 — решает Wi-Fi Broadcom BCM4360, создаёт USB, ведёт по шагам. Cinnamon, всё из коробки. Драйвер Wi-Fi уже есть в ISO Mint 22.</p>
 <a href="distros/mint.html">О Mint →</a>
 </div>
 
 <div class="rec-card" style="border-left-color: #4caf50;">
 <span class="rec-num" style="background: #4caf50;">✓</span>
 <h3>Debian 13 (Trixie) + GNOME</h3>
-<p class="rec-why"><strong>Проверено.</strong> Пользователь использовал 30 дней на точно такой же модели. Wi-Fi лечится: <code>sudo dnf install akmod-wl</code>. Работает быстрее macOS. Камера — facetimehd.</p>
-<a href="distros/fedora.html">О Fedora →</a>
+<p class="rec-why"><strong>Проверено.</strong> Пользователь использовал 30 дней на точно такой же модели. Wi-Fi лечится: <code>sudo apt install broadcom-sta-dkms</code> (нужен репозиторий non-free). Работает быстрее macOS. Камера — facetimehd.</p>
+<a href="distros/debian.html">О Debian →</a>
 </div>
 
 <div class="rec-card" style="border-left-color: #ff9800;">
@@ -1044,9 +1044,9 @@
 <p>Это была не любовь с первого взгляда. Скорее — постепенное осознание.</p>
 </div>
 <div class="blog-item">
-<h3>Что я узнал за год на Linux</h3>
+<h3>Что я узнал за первые месяцы на Linux</h3>
 <div class="date">10 сентября 2026</div>
-<p>Год назад я с трудом гуглил «как установить драйвер NVIDIA».</p>
+<p>Ещё недавно я с трудом гуглил «как установить драйвер NVIDIA».</p>
 </div>
 <div class="blog-item">
 <h3>Мои ошибки при установке Arch</h3>
@@ -1055,7 +1055,7 @@
 </div>
 <a class="blog-item" href="blog-post-1.html">
 <h3>Как я сделал этот сайт</h3>
-<div class="date">1 сентября 2026</div>
+<div class="date">19 сентября 2026</div>
 <p>Идея пришла в голову спонтанно. Хотел собрать всё в одном месте.</p>
 </a>
 </div>

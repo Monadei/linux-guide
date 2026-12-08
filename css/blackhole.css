@@ -46,3 +46,37 @@ body {
 @media (max-width: 640px) {
   #ascii-hole { opacity: 0.9; }
 }
+
+/* ============================================================
+   ЧИТАЕМОСТЬ ПОВЕРХ ASCII-ФОНА
+   Дыра красивая, но текст не должен в ней тонуть.
+   ============================================================ */
+
+.hero .container {
+  padding: 2.25rem 1.5rem 2.5rem;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 50% 45%,
+    rgba(6, 7, 11, 0.86) 0%,
+    rgba(6, 7, 11, 0.62) 55%,
+    rgba(6, 7, 11, 0) 100%);
+}
+
+main.page {
+  position: relative;
+  z-index: 0;
+}
+
+main.page::before {
+  content: "";
+  position: absolute;
+  inset: 0.5rem -1.5rem;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(6, 7, 11, 0.72), rgba(6, 7, 11, 0.88));
+}
+
+@media (max-width: 700px) {
+  .hero .container { padding: 1.75rem 1rem 2rem; border-radius: 20px; }
+  main.page::before { inset: 0.25rem -0.5rem; border-radius: 16px; }
+}

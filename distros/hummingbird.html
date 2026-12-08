@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <script src="../js/reset-font.js"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="Официальный дистрибутив Fedora для разработчиков AI-агентов.">
+<meta name="description" content="Экспериментальная контейнерная rolling-версия Fedora на bootc с атомарными обновлениями.">
 <meta name="google-site-verification" content="GYgt8LxDhCacPL2K74BOSbX6n91WC65mqFh1uU8MNfY" />
 <meta name="yandex-verification" content="b41091ced16d0116" />
 <script>
@@ -34,7 +34,7 @@
   window.__INITIAL_THEME = theme;
 })();
 </script>
-<title>Fedora Hummingbird Linux — Monade OS</title>
+<title>Fedora Hummingbird — Monade OS</title>
 <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
 <meta property="og:image" content="../icons/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,22 +69,22 @@
 </header>
 <main class="container page">
 <button class="back-btn" onclick="history.back()" aria-label="Назад">← Назад</button>
-<div class="breadcrumbs-nav"><a href="../index.html">Главная</a><span class="bc-sep">/</span><a href="index.html">Дистрибутивы</a><span class="bc-sep">/</span><span>Fedora Hummingbird Linux</span></div>
-<h1>Fedora Hummingbird Linux</h1>
-<p class="lead">Официальный дистрибутив Fedora для разработчиков AI-агентов.</p>
-<section><h2>История</h2><p>Представлен Red Hat в 2026 году. Fedora Hummingbird Linux — это бесплатная, контейнерно-ориентированная ОС, созданная для разработчиков AI-агентов и автоматизированных рабочих процессов.</p></section>
-<section><h2>Особенности</h2><ul>Создан для AI-разработки и агентных систем.,Контейнерно-ориентированная архитектура.,Бесшовный онбординг для AI-агентов.,Бесплатный и с поддержкой через подписку Red Hat.</ul></section>
-<section><h2>Кому подходит</h2><p>Разработчикам в области искусственного интеллекта и машинного обучения.</p></section>
-<section><h2>Как скачать</h2><p>Официальный сайт: <a href="https://getfedora.org/hummingbird" target="_blank" rel="noopener">https://getfedora.org/hummingbird</a>.</p></section>
+<div class="breadcrumbs-nav"><a href="../index.html">Главная</a><span class="bc-sep">/</span><a href="index.html">Дистрибутивы</a><span class="bc-sep">/</span><span>Fedora Hummingbird</span></div>
+<h1>Fedora Hummingbird</h1>
+<p class="lead">Экспериментальная контейнерная rolling-версия Fedora на технологии bootc.</p>
+<section><h2>История</h2><p>Представлена в 2026 году как развитие проекта Hummingbird: система поставляется не как обычный ISO, а как OCI-образ на базе bootc.</p></section>
+<section><h2>Особенности</h2><ul><li>Иммутабельная система: корень только для чтения, изменения — в /etc и /var.</li><li>Атомарные обновления всего образа с возможностью отката.</li><li>Свежие пакеты из Fedora Rawhide и упор на минимальное число CVE.</li><li>Сборки для x86_64 и aarch64.</li></ul></section>
+<section><h2>Кому подходит</h2><p>Разработчикам и энтузиастам, которым нужна свежая Fedora в виде иммутабельной контейнерной системы.</p></section>
+<section><h2>Как скачать</h2><p>Образ: <a href="https://quay.io/repository/hummingbird-community/bootc-os" target="_blank" rel="noopener">quay.io/hummingbird-community/bootc-os</a>. Подробности — в <a href="https://fedoramagazine.org/fedora-hummingbird-linux-taking-the-hummingbird-model-to-the-full-os/" target="_blank" rel="noopener">анонсе Fedora Magazine</a>.</p></section>
 
 
 
-<section class="kali-section" style="border-left-color: #7a7a7a;">
+<section class="kali-section" style="border-left-color: #4caf50;">
 <h2>Обновление и статус</h2>
-<p><strong style="color: #7a7a7a;">❓ Не проверено</strong></p>
+<p><strong style="color: #4caf50;">✅ Обновляется</strong></p>
 <ul>
-<li><strong>Как обновляется:</strong> Не проверено</li>
-<li><strong>Последний релиз:</strong> —</li>
+<li><strong>Как обновляется:</strong> Атомарно, новым OCI-образом через bootc</li>
+<li><strong>Последний релиз:</strong> rolling (образ обновляется постоянно)</li>
 </ul>
 </section>
 

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="js/reset-font.js"></script><meta charset="UTF-8"><meta property="og:title" content="Попробовать Linux в браузере — Monade OS">
+<meta property="og:description" content="Интерактивный тренажёр терминала: команды Linux прямо в браузере.">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Интерактивный тренажёр терминала Linux: ls, cd, cat, apt и другие команды прямо в браузере. Без установки и без риска.">
+<meta name="google-site-verification" content="GYgt8LxDhCacPL2K74BOSbX6n91WC65mqFh1uU8MNfY" />
+<meta name="yandex-verification" content="b41091ced16d0116" />
+<script>
+(function() {
+  function getFromUrl() {
+    try {
+      var m = window.location.search.match(/[?&]theme=([^&]+)/);
+      if (m) return decodeURIComponent(m[1]);
+      var h = window.location.hash.match(/theme=([^&]+)/);
+      if (h) return decodeURIComponent(h[1]);
+    } catch(e) {}
+    return null;
+  }
+  function getFromStorage() {
+    try { var v = localStorage.getItem('site-theme'); if (v) return v; } catch(e) {}
+    try {
+      var m = document.cookie.match(/(?:^|;\s*)site-theme=([^;]+)/);
+      if (m) return decodeURIComponent(m[1]);
+    } catch(e) {}
+    return null;
+  }
+  var theme = getFromUrl() || getFromStorage() || 'default';
+  if (theme && theme !== 'default') {
+    document.documentElement.setAttribute('data-site-theme', theme);
+  }
+  try { localStorage.setItem('site-theme', theme); } catch(e) {}
+  try { document.cookie = 'site-theme=' + encodeURIComponent(theme) + ';path=/;max-age=31536000'; } catch(e) {}
+  window.__INITIAL_THEME = theme;
+})();
+</script>
+
+<title>Попробовать Linux в браузере — Monade OS</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffb000">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<meta property="og:image" content="icons/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://monadeos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/extra.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/liquid-glass.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/blackhole.css">
+<style>
+.practice-intro{max-width:760px;color:var(--muted);}
+.practice-grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:1.2rem;align-items:start;margin-top:1.2rem;}
+.term{background:#0d1117;border:1px solid #30363d;border-radius:10px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.35);}
+.term-bar{display:flex;align-items:center;gap:.45rem;padding:.55rem .8rem;background:#161b22;border-bottom:1px solid #30363d;}
+.term-dot{width:11px;height:11px;border-radius:50%;display:inline-block;}
+.term-dot.r{background:#ff5f56}.term-dot.y{background:#ffbd2e}.term-dot.g{background:#27c93f}
+.term-title{margin-left:.5rem;color:#8b949e;font-size:.78rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
+.term-body{height:460px;overflow-y:auto;padding:.9rem 1rem;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.88rem;line-height:1.55;color:#c9d1d9;background:#0d1117;}
+.term-body::-webkit-scrollbar{width:10px}
+.term-body::-webkit-scrollbar-thumb{background:#30363d;border-radius:5px}
+.term-line{white-space:pre-wrap;word-break:break-word;}
+.term-line.pre{white-space:pre;}
+.term-line.err{color:#ff7b72;}
+.term-line.ok{color:#7ee787;}
+.term-line.dim{color:#8b949e;}
+.t-user{color:#7ee787}.t-host{color:#79c0ff}.t-path{color:#d2a8ff}
+.t-dir{color:#79c0ff;font-weight:600}.t-exec{color:#7ee787}
+.term-input-line{display:flex;align-items:baseline;gap:0;}
+.term-prompt{flex:none;white-space:pre;}
+#termInput{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#c9d1d9;font:inherit;caret-color:#7ee787;padding:0;}
+.term-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;}
+.term-chip{background:var(--panel-2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:.35rem .65rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.8rem;cursor:pointer;transition:.15s;}
+.term-chip:hover{border-color:var(--accent);color:var(--accent);}
+.term-btn{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:.4rem .9rem;cursor:pointer;font-size:.85rem;}
+.term-btn:hover{border-color:var(--accent);color:var(--accent);}
+.task-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;}
+.task-card h2{margin:0 0 .2rem;font-size:1.05rem;}
+.task-progress{color:var(--muted);font-size:.85rem;margin-bottom:.7rem;}
+.task-list{list-style:none;padding:0;margin:0;}
+.task-list li{position:relative;padding:.45rem 0 .45rem 1.8rem;border-bottom:1px dashed var(--border);font-size:.9rem;}
+.task-list li:last-child{border-bottom:0;}
+.task-list li::before{content:"○";position:absolute;left:.2rem;top:.45rem;color:var(--muted);}
+.task-list li.done{color:var(--muted);}
+.task-list li.done::before{content:"✓";color:#4caf50;font-weight:700;}
+.task-list code{font-size:.82rem;}
+.task-hint{margin-top:.8rem;font-size:.8rem;color:var(--muted);}
+.practice-note{margin-top:1.2rem;background:var(--panel-2);border-left:3px solid var(--accent);padding:.8rem 1rem;border-radius:0 6px 6px 0;font-size:.9rem;color:var(--muted);}
+.practice-note strong{color:var(--text);}
+@media(max-width:800px){.practice-grid{grid-template-columns:1fr}.term-body{height:400px;font-size:.8rem}.task-card{order:-1}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<div class="header-top">
+<a href="index.html" class="logo" title="Monade OS — на главную"><svg class="logo-penguin" viewBox="0 0 40 44" xmlns="http://www.w3.org/2000/svg" aria-label="Monade OS"><ellipse cx="20" cy="42" rx="10" ry="1.5" fill="currentColor" opacity="0.15"/><ellipse cx="20" cy="24" rx="12" ry="17" fill="#1a1a1a" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="12" r="9" fill="#1a1a1a" stroke="currentColor" stroke-width="1.2"/><ellipse cx="20" cy="27" rx="7" ry="11" fill="#f0f0f0" opacity="0.9"/><path d="M17 14 L20 17 L23 14 Z" fill="#ffb000"/><circle cx="16" cy="11" r="1.8" fill="#fff"/><circle cx="24" cy="11" r="1.8" fill="#fff"/><circle class="penguin-eye" cx="16.3" cy="11.2" r="0.9" fill="#000"/><circle class="penguin-eye" cx="24.3" cy="11.2" r="0.9" fill="#000"/><path d="M8 20 Q6 26 9 32" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M32 20 Q34 26 31 32" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M15 39 L13 42 M15 39 L15 42 M15 39 L17 42" stroke="#ffb000" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M25 39 L23 42 M25 39 L25 42 M25 39 L27 42" stroke="#ffb000" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle class="penguin-beacon" cx="20" cy="3" r="1.5" fill="#ffb000"/></svg></a>
+<div class="header-icons" id="headerIcons"></div>
+</div>
+<div class="header-search" id="headerSearch"></div>
+<nav class="nav" id="mainNav">
+<a href="index.html">Главная</a>
+<a href="download.html">Как скачать</a>
+<a href="install.html">Как установить</a>
+<a href="history.html">История</a>
+<a href="distros/index.html">Дистрибутивы</a>
+<a href="about.html">Обо мне</a>
+<a href="faq.html">FAQ</a>
+<a href="kali/index.html">Kali</a>
+<a href="palette.html">🎨 Палитра тем</a> · <a href="sitemap.html">Карта сайта</a>
+</nav>
+</div>
+</header>
+<main class="container page">
+<button class="back-btn" onclick="history.back()" aria-label="Назад">← Назад</button>
+<h1>Попробовать Linux в браузере</h1>
+<p class="lead practice-intro">Это интерактивный тренажёр терминала: настоящая система не запускается, все команды выполняются в браузере. Ничего не сломается — можно смело экспериментировать.</p>
+
+<div class="practice-grid">
+<div>
+<div class="term">
+<div class="term-bar">
+<span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+<span class="term-title">user@monade: ~ — демо-терминал</span>
+</div>
+<div class="term-body" id="termBody">
+<div id="termOutput" aria-live="polite"></div>
+<div class="term-input-line">
+<span class="term-prompt" id="termPrompt"></span>
+<input id="termInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Ввод команды">
+</div>
+</div>
+</div>
+<div class="term-actions">
+<button class="term-chip" type="button" data-run="ls">ls</button>
+<button class="term-chip" type="button" data-run="cat readme.txt">cat readme.txt</button>
+<button class="term-chip" type="button" data-run="fastfetch">fastfetch</button>
+<button class="term-chip" type="button" data-run="sudo apt install htop">sudo apt install htop</button>
+<button class="term-btn" type="button" id="resetBtn">Сбросить</button>
+</div>
+</div>
+
+<aside class="task-card">
+<h2>Задания</h2>
+<div class="task-progress" id="taskProgress">0 из 5</div>
+<ul class="task-list" id="taskList">
+<li data-task="look">Осмотреться: <code>ls</code> или <code>pwd</code></li>
+<li data-task="read">Прочитать файл: <code>cat readme.txt</code></li>
+<li data-task="mkdir">Создать папку: <code>mkdir test</code></li>
+<li data-task="install">Установить программу: <code>sudo apt install htop</code></li>
+<li data-task="sysinfo">Узнать о системе: <code>uname -a</code> или <code>fastfetch</code></li>
+</ul>
+<div class="task-hint">Введи <code>help</code>, чтобы увидеть все команды. Стрелки ↑ ↓ листают историю.</div>
+</aside>
+</div>
+
+<div class="practice-note">
+<strong>Это симулятор, а не виртуальная машина.</strong> Он показывает, как работает командная строка и файловая система, но не запускает ядро Linux. Полноценный Linux в браузере возможен через эмулятор v86 — но такая демонстрация весит десятки мегабайт и долго загружается, поэтому здесь используется лёгкий тренажёр.
+</div>
+<p>Закрепить команды на реальной системе поможет <a href="first-commands.html">гайд по первым командам после установки</a>.</p>
+</main>
+<footer class="site-footer"><div class="container"><p>Monade OS — учебный проект. Создал Артём (Monadei), 2026. <a href="rss.html" title="RSS-подписка" style="color: var(--accent);">📡 RSS</a></p>
+<p class="footer-links"><a href="palette.html">🎨 Палитра тем</a> · <a href="sitemap.html">Карта сайта</a> · <a href="404.html">404</a> · <a href="about.html">Обо мне</a>
+· <a href="faq.html">FAQ</a>
+<a href="kali/index.html">Kali</a></p></div></footer>
+<script src="js/theme.js"></script><script src="js/search.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/site-theme.js"></script>
+<script src="js/boot-screen.js"></script>
+<script src="js/theme-picker.js"></script>
+<script src="js/music.js"></script>
+<script src="js/blackhole.js" defer></script>
+<script src="js/nav-active.js" defer></script>
+<script>
+(function(){
+  'use strict';
+
+  var output = document.getElementById('termOutput');
+  var input = document.getElementById('termInput');
+  var promptEl = document.getElementById('termPrompt');
+  var body = document.getElementById('termBody');
+  var progressEl = document.getElementById('taskProgress');
+
+  var HOME = '/home/user';
+  var cwd = HOME;
+  var fs = {};
+  var history = [];
+  var historyIndex = 0;
+  var tasks = { look:false, read:false, mkdir:false, install:false, sysinfo:false };
+  var allDoneShown = false;
+
+  var COMMANDS = ['help','ls','cd','pwd','cat','echo','mkdir','touch','rm','clear','whoami','hostname','uname','date','uptime','free','df','fastfetch','neofetch','apt','dnf','pacman','zypper','sudo','man','history','exit'];
+
+  var MAN = {
+    ls: 'ls — вывести содержимое каталога. Ключи: -l (подробно), -a (скрытые файлы).',
+    cd: 'cd — сменить каталог. cd .. — на уровень выше, cd ~ — в домашний каталог.',
+    pwd: 'pwd — показать полный путь текущего каталога.',
+    cat: 'cat — вывести содержимое файла на экран.',
+    mkdir: 'mkdir — создать каталог.',
+    touch: 'touch — создать пустой файл.',
+    rm: 'rm — удалить файл. С ключом -r удаляет каталог со всем содержимым.',
+    apt: 'apt — менеджер пакетов Debian/Ubuntu. Например: sudo apt install htop.',
+    sudo: 'sudo — выполнить команду от имени администратора.',
+    uname: 'uname -a — показать сведения о ядре и системе.',
+    fastfetch: 'fastfetch — красивая сводка о системе.',
+    help: 'help — список доступных команд.'
+  };
+
+  function makeFs(){
+    fs = {};
+    function dir(p, children){ fs[p] = { type:'dir', children: children || [] }; }
+    function file(p, content){ fs[p] = { type:'file', content: content }; }
+
+    dir('/' , ['bin','etc','home','usr','var']);
+    dir('/bin', ['bash','cat','ls']);
+    file('/bin/bash', '');
+    file('/bin/cat', '');
+    file('/bin/ls', '');
+
+    dir('/etc', ['hostname','os-release']);
+    file('/etc/hostname', 'monade');
+    file('/etc/os-release',
+      'PRETTY_NAME="Monade OS 1.0 (демо)"\n' +
+      'NAME="Monade OS"\n' +
+      'ID=monade\n' +
+      'ID_LIKE=debian\n' +
+      'VERSION="1.0"\n' +
+      'HOME_URL="https://monadei.github.io/linux-guide/"\n');
+
+    dir('/home', ['user']);
+    dir('/home/user', ['.bashrc','notes.txt','projects','readme.txt']);
+    file('/home/user/.bashrc', '# ~/.bashrc\nexport PS1="\\u@\\h:\\w$ "\n');
+    file('/home/user/readme.txt',
+      'Добро пожаловать в Monade OS (демо)!\n\n' +
+      'Это безопасный тренажёр терминала. Настоящая система не\n' +
+      'запускается — все команды выполняются в браузере.\n\n' +
+      'Попробуй:\n' +
+      '  ls\n' +
+      '  cat notes.txt\n' +
+      '  mkdir myfolder\n' +
+      '  sudo apt install htop\n' +
+      '  fastfetch\n');
+    file('/home/user/notes.txt',
+      'Шпаргалка:\n' +
+      '  pwd        — где я\n' +
+      '  ls -l      — файлы подробно\n' +
+      '  cd ..      — на уровень выше\n' +
+      '  cat FILE   — прочитать файл\n' +
+      '  rm FILE    — удалить файл\n' +
+      '  clear      — очистить экран\n');
+    dir('/home/user/projects', ['hello.sh']);
+    file('/home/user/projects/hello.sh', '#!/bin/sh\necho "Привет из Monade OS!"\n');
+
+    dir('/usr', ['bin']);
+    dir('/usr/bin', ['fastfetch']);
+    file('/usr/bin/fastfetch', '');
+    dir('/var', ['log']);
+    dir('/var/log', ['syslog']);
+    file('/var/log/syslog',
+      'Dec  7 09:14:01 monade kernel: Linux version 7.0.0-demo\n' +
+      'Dec  7 09:14:02 monade systemd: Reached target Multi-User System.\n' +
+      'Dec  7 09:14:03 monade demo: Терминал-тренажёр запущен.\n');
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function print(text, cls){
+    var div = document.createElement('div');
+    div.className = 'term-line' + (cls ? ' ' + cls : '');
+    div.textContent = text;
+    output.appendChild(div);
+    scrollBottom();
+  }
+
+  function printHTML(html, cls){
+    var div = document.createElement('div');
+    div.className = 'term-line' + (cls ? ' ' + cls : '');
+    div.innerHTML = html;
+    output.appendChild(div);
+    scrollBottom();
+  }
+
+  function scrollBottom(){ body.scrollTop = body.scrollHeight; }
+
+  function shortPath(p){
+    if (p === HOME) return '~';
+    if (p.indexOf(HOME + '/') === 0) return '~' + p.slice(HOME.length);
+    return p;
+  }
+
+  function updatePrompt(){
+    promptEl.innerHTML = '<span class="t-user">user</span><span class="t-host">@monade</span>:<span class="t-path">' + esc(shortPath(cwd)) + '</span>$&nbsp;';
+  }
+
+  function dirname(p){
+    if (p === '/') return '/';
+    var i = p.lastIndexOf('/');
+    return i <= 0 ? '/' : p.slice(0, i);
+  }
+
+  function basename(p){
+    if (p === '/') return '/';
+    return p.slice(p.lastIndexOf('/') + 1);
+  }
+
+  function normalize(p){
+    var parts = p.split('/');
+    var out = [];
+    parts.forEach(function(part){
+      if (!part || part === '.') return;
+      if (part === '..') { out.pop(); return; }
+      out.push(part);
+    });
+    return '/' + out.join('/');
+  }
+
+  function resolve(arg){
+    if (!arg) return cwd;
+    if (arg === '~') return HOME;
+    if (arg.indexOf('~/') === 0) arg = HOME + '/' + arg.slice(2);
+    if (arg.charAt(0) === '/') return normalize(arg);
+    return normalize(cwd === '/' ? '/' + arg : cwd + '/' + arg);
+  }
+
+  function addChild(dir, name){
+    var node = fs[dir];
+    if (node && node.type === 'dir' && node.children.indexOf(name) === -1) node.children.push(name);
+  }
+
+  function removeChild(dir, name){
+    var node = fs[dir];
+    if (node && node.type === 'dir'){
+      var i = node.children.indexOf(name);
+      if (i !== -1) node.children.splice(i, 1);
+    }
+  }
+
+  function isDir(p){ return fs[p] && fs[p].type === 'dir'; }
+  function isFile(p){ return fs[p] && fs[p].type === 'file'; }
+
+  function complete(id){
+    if (tasks[id]) return;
+    tasks[id] = true;
+    var el = document.querySelector('[data-task="' + id + '"]');
+    if (el) el.classList.add('done');
+    var done = Object.keys(tasks).filter(function(k){ return tasks[k]; }).length;
+    progressEl.textContent = done + ' из 5';
+    if (done === 5 && !allDoneShown){
+      allDoneShown = true;
+      print('');
+      print('🎉 Все задания выполнены! Теперь можно попробовать другие команды: ls -l, cd .., cat notes.txt, man ls.', 'ok');
+    }
+  }
+
+  function fail(msg){ print(msg, 'err'); }
+
+  function cmdHelp(){
+    print('Доступные команды:');
+    print('  help ls cd pwd cat echo mkdir touch rm clear', 'dim');
+    print('  whoami hostname uname date uptime free df', 'dim');
+    print('  fastfetch neofetch apt dnf pacman zypper sudo man history exit', 'dim');
+    print('');
+    print('Примеры: ls -l · cat readme.txt · cd projects · sudo apt install htop · uname -a', 'dim');
+  }
+
+  function cmdLs(args){
+    var long = false, showHidden = false, targetArg = null;
+    args.forEach(function(a){
+      if (a === '-l') long = true;
+      else if (a === '-a') showHidden = true;
+      else if (a === '-la' || a === '-al') { long = true; showHidden = true; }
+      else if (a.charAt(0) !== '-') targetArg = a;
+    });
+    var target = resolve(targetArg);
+    var node = fs[target];
+    if (!node){ fail('ls: нет такого файла или каталога: ' + (targetArg || target)); return; }
+    if (node.type === 'file'){ print(basename(target)); return; }
+    var names = node.children.slice().sort(function(a,b){ return a.localeCompare(b); });
+    if (!showHidden) names = names.filter(function(n){ return n.charAt(0) !== '.'; });
+    if (!names.length){ return; }
+    if (long){
+      names.forEach(function(name){
+        var p = (target === '/' ? '' : target) + '/' + name;
+        var d = isDir(p);
+        var perm = d ? 'drwxr-xr-x' : '-rw-r--r--';
+        var size = d ? '4096' : String((fs[p].content || '').length).padStart(4, ' ');
+        print(perm + '  user user  ' + size + '  Dec  7 09:14  ' + name);
+      });
+    } else {
+      var html = names.map(function(name){
+        var p = (target === '/' ? '' : target) + '/' + name;
+        if (isDir(p)) return '<span class="t-dir">' + esc(name) + '/</span>';
+        if (name.slice(-3) === '.sh') return '<span class="t-exec">' + esc(name) + '</span>';
+        return esc(name);
+      }).join('&nbsp;&nbsp;');
+      printHTML(html);
+    }
+    complete('look');
+  }
+
+  function cmdCd(args){
+    var arg = args[0] || '~';
+    if (arg === '-'){
+      print(shortPath(cwd));
+      return;
+    }
+    var target = resolve(arg);
+    if (!isDir(target)){ fail('cd: нет такого каталога: ' + arg); return; }
+    cwd = target;
+    updatePrompt();
+  }
+
+  function cmdCat(args){
+    if (!args.length){ fail('cat: укажи файл, например: cat readme.txt'); return; }
+    var name = args[0];
+    var target = resolve(name);
+    if (isDir(target)){ fail('cat: ' + name + ' — это каталог'); return; }
+    if (!isFile(target)){ fail('cat: ' + name + ': нет такого файла'); return; }
+    var content = fs[target].content;
+    if (content === ''){ return; }
+    print(content.replace(/\n$/, ''));
+    if (name === 'readme.txt' || target === HOME + '/readme.txt') complete('read');
+  }
+
+  function cmdMkdir(args){
+    var names = args.filter(function(a){ return a.charAt(0) !== '-'; });
+    if (!names.length){ fail('mkdir: укажи имя каталога'); return; }
+    names.forEach(function(name){
+      var target = resolve(name);
+      if (fs[target]){ fail('mkdir: ' + name + ': уже существует'); return; }
+      fs[target] = { type:'dir', children: [] };
+      addChild(dirname(target), basename(target));
+      print('Создан каталог: ' + name, 'ok');
+      complete('mkdir');
+    });
+  }
+
+  function cmdTouch(args){
+    if (!args.length){ fail('touch: укажи имя файла'); return; }
+    var name = args[0];
+    var target = resolve(name);
+    if (!fs[target]){
+      fs[target] = { type:'file', content: '' };
+      addChild(dirname(target), basename(target));
+    }
+    print('Файл готов: ' + name, 'ok');
+  }
+
+  function cmdRm(args){
+    var recursive = false;
+    var names = args.filter(function(a){
+      if (a === '-r' || a === '-rf' || a === '-R'){ recursive = true; return false; }
+      if (a === '-f') return false;
+      return true;
+    });
+    if (!names.length){ fail('rm: укажи файл или каталог'); return; }
+    names.forEach(function(name){
+      var target = resolve(name);
+      if (target === '/' || target === HOME || target === '/home'){
+        fail('rm: отказано: нельзя удалить системный каталог ' + name);
+        return;
+      }
+      var node = fs[target];
+      if (!node){ fail('rm: ' + name + ': нет такого файла'); return; }
+      if (node.type === 'dir' && !recursive){ fail('rm: ' + name + ' — каталог. Используй rm -r'); return; }
+      deleteNode(target);
+      removeChild(dirname(target), basename(target));
+      print('Удалено: ' + name, 'ok');
+    });
+  }
+
+  function deleteNode(p){
+    var node = fs[p];
+    if (!node) return;
+    if (node.type === 'dir'){
+      node.children.slice().forEach(function(child){
+        deleteNode((p === '/' ? '' : p) + '/' + child);
+      });
+    }
+    delete fs[p];
+  }
+
+  function cmdEcho(args){
+    print(args.join(' ').replace(/^["']|["']$/g, ''));
+  }
+
+  function cmdUname(args){
+    var all = args.indexOf('-a') !== -1;
+    if (all) print('Linux monade 7.0.0-demo #1 SMP PREEMPT_DYNAMIC Mon Dec 7 09:00:00 UTC 2026 x86_64 GNU/Linux');
+    else print('Linux');
+    complete('sysinfo');
+  }
+
+  function cmdFree(args){
+    var h = args.indexOf('-h') !== -1;
+    if (h){
+      print('               total        used        free      shared  buff/cache   available');
+      print('Mem:           7.7Gi       2.1Gi       3.9Gi        64Mi       1.7Gi       5.3Gi');
+      print('Swap:          2.0Gi          0B       2.0Gi');
+    } else {
+      print('               total        used        free      shared  buff/cache   available');
+      print('Mem:         8073024     2203548     4096128       65536     1774348     5558784');
+      print('Swap:        2097148           0     2097148');
+    }
+  }
+
+  function cmdDf(){
+    print('Filesystem      Size  Used Avail Use% Mounted on');
+    print('/dev/sda2        60G   18G   39G  32% /');
+    print('tmpfs           3.9G     0  3.9G   0% /dev/shm');
+    print('/dev/sda1       512M  6.1M  506M   2% /boot/efi');
+  }
+
+  function cmdUptime(){
+    print(' 09:14:07 up 12 min,  1 user,  load average: 0.08, 0.12, 0.09');
+  }
+
+  function cmdDate(){
+    print('Mon Dec  7 09:14:07 UTC 2026');
+  }
+
+  function cmdFastfetch(){
+    print('        .--.        user@monade', 'pre');
+    print('       |o_o |       -----------', 'pre');
+    print('       |:_/ |       OS: Monade OS 1.0 (демо)', 'pre');
+    print("      //   \\ \\      Kernel: 7.0.0-demo", 'pre');
+    print("     (|     | )     Shell: bash 5.3 (симулятор)", 'pre');
+    print("    /'\\_   _/`\\     WM: нет (терминал)", 'pre');
+    print('    \\___)=(___/     CPU: demo 4-core @ 2.4 GHz', 'pre');
+    print('                     Memory: 2.1 GiB / 7.7 GiB', 'pre');
+    complete('sysinfo');
+  }
+
+  function cmdInstall(manager, args){
+    var sub = args[0];
+    if (!sub || sub === '--help'){
+      print(manager + ': доступны update, upgrade, install. Пример: sudo ' + manager + ' install htop');
+      return;
+    }
+    if (sub === 'update' || sub === 'refresh'){
+      print('Чтение списков пакетов… Готово', 'dim');
+      print('Пакеты в демо-репозитории актуальны.', 'ok');
+      return;
+    }
+    if (sub === 'upgrade' || sub === 'full-upgrade' || sub === 'dist-upgrade' || sub === 'dup' || sub === '-Syu'){
+      print('Обновление системы…', 'dim');
+      print('Все пакеты уже актуальны (демо).', 'ok');
+      return;
+    }
+    if (sub === 'install' || sub === '-S'){
+      var pkgs = args.slice(1).filter(function(a){ return a.charAt(0) !== '-'; });
+      if (!pkgs.length){ fail(manager + ': укажи имя пакета'); return; }
+      print('Чтение списков пакетов… Готово', 'dim');
+      pkgs.forEach(function(pkg){
+        print('Будет установлен пакет: ' + pkg, 'dim');
+        print('Распаковка ' + pkg + '… Готово', 'dim');
+        print('Пакет ' + pkg + ' успешно установлен (демо).', 'ok');
+      });
+      complete('install');
+      return;
+    }
+    if (sub === 'remove' || sub === 'erase'){
+      var rmPkgs = args.slice(1).filter(function(a){ return a.charAt(0) !== '-'; });
+      if (!rmPkgs.length){ fail(manager + ': укажи имя пакета'); return; }
+      print('Удалён пакет: ' + rmPkgs.join(', ') + ' (демо).', 'ok');
+      return;
+    }
+    print(manager + ': неизвестная подкоманда «' + sub + '» (демо).', 'err');
+  }
+
+  function runCommand(raw){
+    var line = raw.trim();
+    if (!line) return;
+
+    history.push(line);
+    historyIndex = history.length;
+
+    var parts = line.split(/\s+/);
+    var cmd = parts[0];
+    var args = parts.slice(1);
+
+    if (cmd === 'sudo'){
+      if (!args.length){ fail('sudo: укажи команду'); return; }
+      print('[sudo] пароль для user: (в демо пароль не нужен)', 'dim');
+      cmd = args[0];
+      args = args.slice(1);
+    }
+
+    switch(cmd){
+      case 'help': cmdHelp(); break;
+      case 'ls': cmdLs(args); break;
+      case 'cd': cmdCd(args); break;
+      case 'pwd': print(cwd); complete('look'); break;
+      case 'cat': cmdCat(args); break;
+      case 'echo': cmdEcho(args); break;
+      case 'mkdir': cmdMkdir(args); break;
+      case 'touch': cmdTouch(args); break;
+      case 'rm': cmdRm(args); break;
+      case 'clear': output.innerHTML = ''; break;
+      case 'whoami': print('user'); break;
+      case 'hostname': print('monade'); break;
+      case 'uname': cmdUname(args); break;
+      case 'date': cmdDate(); break;
+      case 'uptime': cmdUptime(); break;
+      case 'free': cmdFree(args); break;
+      case 'df': cmdDf(); break;
+      case 'fastfetch':
+      case 'neofetch': cmdFastfetch(); break;
+      case 'apt': cmdInstall('apt', args); break;
+      case 'dnf': cmdInstall('dnf', args); break;
+      case 'pacman': cmdInstall('pacman', args); break;
+      case 'zypper': cmdInstall('zypper', args); break;
+      case 'man':
+        if (!args.length){ fail('man: укажи команду, например: man ls'); }
+        else if (MAN[args[0]]){ print(MAN[args[0]]); }
+        else { fail('man: нет справки для «' + args[0] + '» в демо'); }
+        break;
+      case 'history':
+        history.forEach(function(h, i){ print(String(i + 1).padStart(3, ' ') + '  ' + h); });
+        break;
+      case 'exit': print('Это демо: выходить некуда :) Закрой вкладку или нажми «Сбросить».', 'dim'); break;
+      default:
+        fail(cmd + ': команда не найдена. Введи help, чтобы увидеть список.');
+    }
+  }
+
+  function runLine(line){
+    var clean = line.trim();
+    if (!clean) return;
+    var p = document.createElement('div');
+    p.className = 'term-line';
+    p.innerHTML = '<span class="t-user">user</span><span class="t-host">@monade</span>:<span class="t-path">' + esc(shortPath(cwd)) + '</span>$ ' + esc(clean);
+    output.appendChild(p);
+    runCommand(clean);
+    scrollBottom();
+  }
+
+  function focusTerm(){ input.focus({ preventScroll: true }); }
+
+  body.addEventListener('click', focusTerm);
+
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){
+      e.preventDefault();
+      var value = input.value;
+      input.value = '';
+      runLine(value);
+    } else if (e.key === 'ArrowUp'){
+      e.preventDefault();
+      if (historyIndex > 0) historyIndex--;
+      input.value = history[historyIndex] || '';
+      setTimeout(function(){ input.setSelectionRange(input.value.length, input.value.length); }, 0);
+    } else if (e.key === 'ArrowDown'){
+      e.preventDefault();
+      if (historyIndex < history.length) historyIndex++;
+      input.value = history[historyIndex] || '';
+    } else if (e.key === 'Tab'){
+      e.preventDefault();
+      var v = input.value;
+      if (v.indexOf(' ') === -1){
+        var matches = COMMANDS.filter(function(c){ return c.indexOf(v) === 0; });
+        if (matches.length === 1) input.value = matches[0] + ' ';
+      }
+    } else if (e.key === 'l' && e.ctrlKey){
+      e.preventDefault();
+      output.innerHTML = '';
+    }
+  });
+
+  document.querySelectorAll('[data-run]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      runLine(btn.getAttribute('data-run'));
+      focusTerm();
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', reset);
+
+  function reset(){
+    makeFs();
+    cwd = HOME;
+    history = [];
+    historyIndex = 0;
+    tasks = { look:false, read:false, mkdir:false, install:false, sysinfo:false };
+    allDoneShown = false;
+    output.innerHTML = '';
+    document.querySelectorAll('#taskList li').forEach(function(li){ li.classList.remove('done'); });
+    progressEl.textContent = '0 из 5';
+    input.value = '';
+    updatePrompt();
+    welcome();
+    focusTerm();
+  }
+
+  function welcome(){
+    print('Monade OS 1.0 (демо) — терминал-тренажёр', 'ok');
+    print('Настоящая система не запускается, все команды безопасны.', 'dim');
+    print('Введи help — список команд. Начни с ls и cat readme.txt.', 'dim');
+    print('');
+  }
+
+  makeFs();
+  updatePrompt();
+  welcome();
+  focusTerm();
+})();
+</script>
+</body></html>

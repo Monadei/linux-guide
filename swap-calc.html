@@ -118,7 +118,7 @@ function calcSwap() {
   document.getElementById('result').innerHTML =
     '<div class="test-result"><h2>Рекомендуется: ' + swap + ' ГБ swap</h2>' +
     '<p>При RAM ' + ram + ' ГБ' + (hib ? ' и включённой гибернации' : '') + '.</p>' +
-    '<p style="color:var(--muted);font-size:0.9rem;">Для Ubuntu 24.04+ и большинства современных систем swap по умолчанию — файл, а не раздел. Меняется через <code>/etc/fstab</code> или <code>systemd-swap</code>.</p></div>';
+    '<p style="color:var(--muted);font-size:0.9rem;">Для Ubuntu 24.04+ и большинства современных систем swap по умолчанию — файл, а не раздел. Меняется через <code>/etc/fstab</code>; утилита <code>systemd-swap</code> не входит в Ubuntu по умолчанию.</p></div>';
 }
 </script>
 <script src="js/site-theme.js"></script>

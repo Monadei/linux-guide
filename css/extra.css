@@ -2913,3 +2913,24 @@ body { background-color: var(--bg) !important; }
     gap: 0.8rem;
   }
 }
+
+/* CTA для демо-терминала */
+.hero .btn + .btn { margin-left: 0.6rem; }
+.demo-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0 1.4rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.demo-cta a { font-weight: 600; }
+@media (max-width: 600px) {
+  .hero .btn + .btn { margin-left: 0; margin-top: 0.6rem; }
+}

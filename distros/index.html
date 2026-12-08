@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <script src="../js/reset-font.js"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="130+ дистрибутивов в одном месте. Ищи, фильтруй, выбирай.">
+<meta name="description" content="167 дистрибутивов в одном месте. Ищи, фильтруй, выбирай.">
 <meta property="og:image" content="../icons/og.png">
 <meta property="og:type" content="website">
 
@@ -44,7 +44,7 @@
 <button class="back-btn" onclick="history.back()" aria-label="Назад">← Назад</button>
 <div class="breadcrumbs-nav"><a href="../index.html">Главная</a><span class="bc-sep">/</span><a href="index.html">Дистрибутивы</a><span class="bc-sep">/</span><span>Дистрибутивы Linux</span></div>
 <h1>Дистрибутивы Linux</h1>
-<p class="lead">130+ дистрибутивов в одном месте. Ищи, фильтруй, выбирай.</p>
+<p class="lead">167 дистрибутивов в одном месте. Ищи, фильтруй, выбирай.</p>
 
 <style>
 /* Управление каталогом */
@@ -99,6 +99,11 @@
   margin-top: 0.8rem;
 }
 .catalog-stats strong { color: var(--accent); }
+.catalog-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+}
 
 /* Карточки дистрибутивов */
 .distros-grid {
@@ -135,6 +140,18 @@
   width: 36px;
   height: 36px;
   flex-shrink: 0;
+}
+.distro-tile .tile-icon-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
 }
 .distro-tile .tile-name {
   font-weight: 700;
@@ -242,7 +259,8 @@
 <button class="filter-btn" data-family="security">Безопасность</button>
 <button class="filter-btn" data-family="nas">NAS</button>
 </div>
-<div class="catalog-stats">Показано: <strong id="visible-count">0</strong> из <strong id="total-count">0</strong></div>
+<div class="catalog-stats">В фильтре: <strong id="visible-count">0</strong> из <strong id="total-count">0</strong></div>
+<p class="catalog-note">В фильтре — 123 основных дистрибутива; ещё 44 собраны в разделах ниже.</p>
 </div>
 
 <!-- Сетка дистрибутивов -->
@@ -289,7 +307,7 @@
 <article class="card"><h3>Orchis</h3><p>Фокус на приватность.</p><a href="orchis.html">Подробнее →</a></article>
 <article class="card"><h3>Snalix</h3><p>Наследник Slackware.</p><a href="snalix.html">Подробнее →</a></article>
 <article class="card"><h3>Lignux</h3><p>Простой и стабильный.</p><a href="lignux.html">Подробнее →</a></article>
-<article class="card"><h3>Tensq</h3><p>Современный интерфейс.</p><a href="tensq.html">Подробнее →</a></article>
+
 </div>
 
 
@@ -370,7 +388,7 @@ var DISTROS = [
   { slug:'fedora-kinoite', name:'Fedora Kinoite', icon:'fedora-kinoite', desc:'Иммутабельная Fedora с KDE.', family:'redhat', tags:['иммутабельная','KDE'] },
   { slug:'fedora-coreos', name:'Fedora CoreOS', icon:'fedora-coreos', desc:'Для контейнеров и Kubernetes.', family:'redhat', tags:['контейнеры'] },
   { slug:'asahi', name:'Fedora Asahi Remix', icon:'asahi', desc:'Fedora для Apple Silicon (M1/M2).', family:'redhat', tags:['Apple Silicon'] },
-  { slug:'hummingbird', name:'Fedora Hummingbird', icon:'hummingbird', desc:'Для AI-разработчиков и агентов.', family:'redhat', tags:['AI'] },
+  { slug:'hummingbird', name:'Fedora Hummingbird', icon:'hummingbird', desc:'Контейнерная rolling-версия Fedora на bootc.', family:'redhat', tags:['контейнеры'] },
   { slug:'almalinux', name:'AlmaLinux', icon:'almalinux', desc:'1:1 клон RHEL для серверов.', family:'redhat', tags:['сервер'], family2:'server' },
   { slug:'rocky', name:'Rocky Linux', icon:'rocky', desc:'Клон RHEL от основателя CentOS.', family:'redhat', tags:['сервер'] },
   { slug:'centos-stream', name:'CentOS Stream', icon:'centos-stream', desc:'Между Fedora и RHEL.', family:'redhat', tags:['разработка'] },
@@ -478,6 +496,7 @@ var DISTROS = [
 
 // Спец-метки для карточек
 var HOT = ['ubuntu','mint','fedora','arch','pop-os','manjaro','steamos'];
+var HAS_ICON = {'alpine':1,'arch':1,'debian':1,'deepin':1,'elementary':1,'fedora':1,'gentoo':1,'kali':1,'manjaro':1,'mint':1,'nixos':1,'opensuse':1,'pop-os':1,'qubes':1,'steamos':1,'tails':1,'ubuntu':1,'void':1,'zorin':1};
 
 // Рендер
 var grid = document.getElementById('distros-grid');
@@ -502,7 +521,9 @@ function render() {
       ' data-name="' + d.name.toLowerCase() + '"' +
       ' data-desc="' + d.desc.toLowerCase() + '">' +
       '<div class="tile-head">' +
-      '<img src="../icons/distros/' + d.icon + '.svg" class="tile-icon" alt="" loading="lazy" onerror="this.style.display=\'none\'">' +
+      (HAS_ICON[d.icon]
+        ? '<img src="../icons/distros/' + d.icon + '.svg" class="tile-icon" alt="" loading="lazy">'
+        : '<span class="tile-icon tile-icon-letter" aria-hidden="true">' + d.name.charAt(0).toUpperCase() + '</span>') +
       '<span class="tile-name">' + d.name + '</span>' +
       '</div>' +
       '<p class="tile-desc">' + d.desc + '</p>' +
